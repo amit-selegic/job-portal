@@ -1,0 +1,216 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="dash-header">
+    <div>
+      <h1 class="dash-title">Dashboard</h1>
+      <p class="dash-subtitle">Track your job application progress</p>
+    </div>
+    <a mat-raised-button color="primary" routerLink="/jobs/add">
+      <mat-icon>add</mat-icon> Add New Job
+    </a>
+  </div>
+
+  <!-- Loading state -->
+  @if (loading) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <!-- Stats Cards Row -->
+  @if (!loading) {
+    <div class="stats-grid">
+
+      <mat-card class="stat-card total">
+        <mat-card-content>
+          <div class="stat-icon">
+            <mat-icon>work</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats.total }}</span>
+            <span class="stat-label">Total Applications</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card applied">
+        <mat-card-content>
+          <div class="stat-icon">
+            <mat-icon>send</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats.applied }}</span>
+            <span class="stat-label">Applied</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card interview">
+        <mat-card-content>
+          <div class="stat-icon">
+            <mat-icon>people</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats.interview }}</span>
+            <span class="stat-label">Interviews</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card offer">
+        <mat-card-content>
+          <div class="stat-icon">
+            <mat-icon>celebration</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats.offer }}</span>
+            <span class="stat-label">Offers</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card rejected">
+        <mat-card-content>
+          <div class="stat-icon">
+            <mat-icon>cancel</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats.rejected }}</span>
+            <span class="stat-label">Rejected</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+    <!-- Chart + Recent Activity Row -->
+    <div class="bottom-grid">
+
+      <!-- Doughnut Chart -->
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>Application Status</mat-card-title>
+          <mat-card-subtitle>Visual breakdown of all applications</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          @if (stats.total === 0) {
+            <div class="empty-chart">
+              <mat-icon>pie_chart</mat-icon>
+              <p>No data yet — add your first job!</p>
+            </div>
+          } @else {
+            <div class="chart-wrapper">
+              <canvas #statusChart></canvas>
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Progress Breakdown -->
+      <mat-card class="progress-card">
+        <mat-card-header>
+          <mat-card-title>Progress Breakdown</mat-card-title>
+          <mat-card-subtitle>{{ stats.total }} total applications</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="progress-list">
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Applied</span>
+                <span>{{ stats.applied }} ({{ getPercent(stats.applied) }}%)</span>
+              </div>
+              <mat-progress-bar mode="determinate"
+                [value]="getPercent(stats.applied)"
+                color="primary">
+              </mat-progress-bar>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Interview Scheduled</span>
+                <span>{{ stats.interview }} ({{ getPercent(stats.interview) }}%)</span>
+              </div>
+              <mat-progress-bar mode="determinate"
+                [value]="getPercent(stats.interview)"
+                color="accent">
+              </mat-progress-bar>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Offer Received</span>
+                <span>{{ stats.offer }} ({{ getPercent(stats.offer) }}%)</span>
+              </div>
+              <mat-progress-bar mode="determinate"
+                [value]="getPercent(stats.offer)"
+                style="--mdc-linear-progress-active-indicator-color: #2E7D32">
+              </mat-progress-bar>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Rejected</span>
+                <span>{{ stats.rejected }} ({{ getPercent(stats.rejected) }}%)</span>
+              </div>
+              <mat-progress-bar mode="determinate"
+                [value]="getPercent(stats.rejected)"
+                style="--mdc-linear-progress-active-indicator-color: #C62828">
+              </mat-progress-bar>
+            </div>
+
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+    <!-- Recent Applications -->
+    <mat-card class="recent-card">
+      <mat-card-header>
+        <mat-card-title>Recent Applications</mat-card-title>
+        <mat-card-subtitle>Last 5 applications by date</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+
+        @if (recentJobs.length === 0) {
+          <div class="empty-state">
+            <mat-icon>inbox</mat-icon>
+            <p>No applications yet.</p>
+            <a mat-stroked-button routerLink="/jobs/add">Add your first job</a>
+          </div>
+        } @else {
+          <div class="recent-list">
+            @for (job of recentJobs; track job.id) {
+              <div class="recent-item">
+                <div class="recent-info">
+                  <span class="company">{{ job.company }}</span>
+                  <span class="position">{{ job.position }}</span>
+                  <span class="location">
+                    <mat-icon>location_on</mat-icon>
+                    {{ job.location }}
+                  </span>
+                </div>
+                <div class="recent-meta">
+                  <span class="status-badge"
+                    [style.background]="job.status | statusColor"
+                    [style.color]="'white'">
+                    {{ job.status }}
+                  </span>
+                  <span class="date">
+                    {{ job.appliedDate | date:'mediumDate' }}
+                  </span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button routerLink="/jobs">View All Jobs →</a>
+      </mat-card-actions>
+    </mat-card>
+
+  }
+
+</div>

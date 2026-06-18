@@ -1,0 +1,87 @@
+<div class="login-container">
+  <mat-card class="login-card">
+
+    <div class="logo-section">
+      <div class="logo-circle">
+        💼
+      </div>
+
+      <h1>Job Tracker</h1>
+      <p>Track and manage your job applications</p>
+    </div>
+
+    <mat-card-content>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+
+          <input
+            matInput
+            formControlName="email"
+            type="email"
+            placeholder="you@example.com">
+
+          <mat-icon matSuffix>email</mat-icon>
+
+          @if (email?.hasError('required') && email?.touched) {
+            <mat-error>Email is required</mat-error>
+          }
+
+          @if (email?.hasError('email') && email?.touched) {
+            <mat-error>Enter a valid email</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+
+          <input
+            matInput
+            formControlName="password"
+            type="password">
+
+          <mat-icon matSuffix>lock</mat-icon>
+
+          @if (password?.hasError('required') && password?.touched) {
+            <mat-error>Password is required</mat-error>
+          }
+
+          @if (password?.hasError('minlength') && password?.touched) {
+            <mat-error>Minimum 6 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="login-options">
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="full-width login-btn"
+          [disabled]="form.invalid || loading">
+
+          @if (loading) {
+            <mat-spinner diameter="22"></mat-spinner>
+          } @else {
+            Login
+          }
+
+        </button>
+
+      </form>
+
+    </mat-card-content>
+
+    <mat-card-actions>
+      <p>
+        Don't have an account?
+        <a routerLink="/signup">Create Account</a>
+      </p>
+    </mat-card-actions>
+
+  </mat-card>
+</div>

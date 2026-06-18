@@ -1,0 +1,101 @@
+<div class="signup-container">
+  <mat-card class="signup-card">
+
+    <div class="logo-section">
+      <div class="logo-circle">
+        👤
+      </div>
+
+      <h1>Create Account</h1>
+      <p>Start tracking your job applications</p>
+    </div>
+
+    <mat-card-content>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+
+          <input matInput formControlName="name">
+
+          <mat-icon matSuffix>person</mat-icon>
+
+          @if (name?.hasError('required') && name?.touched) {
+            <mat-error>Name is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+
+          <input
+            matInput
+            formControlName="email"
+            type="email">
+
+          <mat-icon matSuffix>email</mat-icon>
+
+          @if (email?.hasError('email') && email?.touched) {
+            <mat-error>Enter a valid email</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+
+          <input
+            matInput
+            formControlName="password"
+            type="password">
+
+          <mat-icon matSuffix>lock</mat-icon>
+
+          @if (password?.hasError('minlength') && password?.touched) {
+            <mat-error>Minimum 6 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirm Password</mat-label>
+
+          <input
+            matInput
+            formControlName="confirmPassword"
+            type="password">
+
+          <mat-icon matSuffix>verified_user</mat-icon>
+
+          @if (form.hasError('passwordMismatch') && confirmPassword?.touched) {
+            <mat-error>Passwords do not match</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="full-width signup-btn"
+          [disabled]="form.invalid || loading">
+
+          @if (loading) {
+            <mat-spinner diameter="22"></mat-spinner>
+          } @else {
+            Create Account
+          }
+
+        </button>
+
+      </form>
+
+    </mat-card-content>
+
+    <mat-card-actions>
+      <p>
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+    </mat-card-actions>
+
+  </mat-card>
+</div>

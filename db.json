@@ -1,0 +1,79 @@
+{
+  "jobs": [
+    {
+      "id": "1",
+      "company": "Google",
+      "position": "Backend Developer",
+      "location": "Bangalore, India",
+      "salary": 2500000,
+      "status": "Interview Scheduled",
+      "appliedDate": "2024-12-01",
+      "notes": "Referral from LinkedIn",
+      "jobUrl": "https://careers.google.com"
+    },
+    {
+      "id": "2",
+      "company": "Flipkart",
+      "position": "Angular Developer",
+      "location": "Hyderabad, India",
+      "salary": 1800000,
+      "status": "Applied",
+      "appliedDate": "2024-12-05",
+      "notes": "",
+      "jobUrl": ""
+    },
+    {
+      "id": "3",
+      "company": "Infosys",
+      "position": "UI Developer",
+      "location": "Pune, India",
+      "salary": 900000,
+      "status": "Rejected",
+      "appliedDate": "2024-11-20",
+      "notes": "No feedback given",
+      "jobUrl": ""
+    },
+    {
+      "id": "4",
+      "company": "Wipro",
+      "position": "React Developer",
+      "location": "Chennai, India",
+      "salary": 1200000,
+      "status": "Offer Received",
+      "appliedDate": "2024-11-15",
+      "notes": "Good package",
+      "jobUrl": ""
+    },
+    {
+      "id": "5",
+      "company": "TCS",
+      "position": "Full Stack Developer",
+      "location": "Mumbai, India",
+      "salary": 800000,
+      "status": "Withdrawn",
+      "appliedDate": "2024-11-10",
+      "notes": "Salary too low",
+      "jobUrl": ""
+    },
+    {
+      "company": "Selegic Inc",
+      "position": "Salesforce Developer",
+      "location": "Kolkata",
+      "salary": 600000,
+      "status": "Applied",
+      "appliedDate": "2026-06-13",
+      "notes": "",
+      "jobUrl": "",
+      "id": "HPC4ysySCGc"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "password123"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

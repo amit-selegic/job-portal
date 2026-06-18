@@ -1,0 +1,147 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>My Applications</h1>
+      <p>{{ filteredJobs.length }} of {{ allJobs.length }} jobs shown</p>
+    </div>
+    <a mat-raised-button color="primary" routerLink="/jobs/add">
+      <mat-icon>add</mat-icon> Add Job
+    </a>
+  </div>
+
+  <!-- Search + Filter Bar -->
+  <div class="filter-bar">
+
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search jobs...</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [formControl]="searchControl" placeholder="Company, position, location">
+      @if (searchControl.value) {
+      <button matSuffix mat-icon-button (click)="searchControl.setValue('')">
+        <mat-icon>close</mat-icon>
+      </button>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Filter by Status</mat-label>
+      <mat-icon matPrefix>filter_list</mat-icon>
+      <mat-select [formControl]="filterControl">
+        @for (s of statusOptions; track s) {
+        <mat-option [value]="s">
+          {{ s === 'all' ? 'All Statuses' : s }}
+        </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+  </div>
+
+  <!-- Sort Bar -->
+  <div class="sort-bar">
+    <span class="sort-label">Sort by:</span>
+    <button mat-button (click)="setSort('company')">
+      Company <mat-icon>{{ getSortIcon('company') }}</mat-icon>
+    </button>
+    <button mat-button (click)="setSort('appliedDate')">
+      Date <mat-icon>{{ getSortIcon('appliedDate') }}</mat-icon>
+    </button>
+    <button mat-button (click)="setSort('salary')">
+      Salary <mat-icon>{{ getSortIcon('salary') }}</mat-icon>
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+  <div class="loading-state">
+    <p>Loading jobs...</p>
+  </div>
+  }
+  <!-- Error State -->
+  @if (error) {
+  <div class="empty-state">
+    <mat-icon>error_outline</mat-icon>
+    <h3>Cannot connect to API</h3>
+    <p>Make sure json-server is running on port 3000</p>
+    <code>npm run api</code>
+  </div>
+  }
+
+  <!-- Empty State -->
+  @if (!loading && filteredJobs.length === 0) {
+  <div class="empty-state">
+    <mat-icon>work_off</mat-icon>
+    @if (allJobs.length === 0) {
+    <h3>No jobs added yet</h3>
+    <p>Start tracking your applications</p>
+    <a mat-raised-button color="primary" routerLink="/jobs/add">
+      Add your first job
+    </a>
+    } @else {
+    <h3>No results found</h3>
+    <p>Try changing your search or filter</p>
+    <button mat-stroked-button (click)="searchControl.setValue(''); filterControl.setValue('all')">
+      Clear filters
+    </button>
+    }
+  </div>
+  }
+
+  <!-- Job Cards -->
+  @if (!loading && filteredJobs.length > 0) {
+  <div class="jobs-grid">
+    @for (job of filteredJobs; track job.id) {
+    <mat-card class="job-card" [routerLink]="['/jobs', job.id]">
+      <mat-card-content>
+
+        <div class="card-top">
+          <div class="company-info">
+            <div class="company-avatar">
+              {{ job.company.charAt(0).toUpperCase() }}
+            </div>
+            <div>
+              <h3 class="company-name">{{ job.company }}</h3>
+              <p class="position">{{ job.position }}</p>
+            </div>
+          </div>
+          <span class="status-badge" [style.background]="job.status | statusColor">
+            {{ job.status }}
+          </span>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="card-bottom">
+          <span class="meta-item">
+            <mat-icon>location_on</mat-icon>
+            {{ job.location }}
+          </span>
+          <span class="meta-item">
+            <mat-icon>currency_rupee</mat-icon>
+            {{ formatSalary(job.salary) }}
+          </span>
+          <span class="meta-item">
+            <mat-icon>calendar_today</mat-icon>
+            {{ job.appliedDate | date:'mediumDate' }}
+          </span>
+        </div>
+
+      </mat-card-content>
+
+      <mat-card-actions>
+        <a mat-button color="primary" [routerLink]="['/jobs', job.id]" (click)="$event.stopPropagation()">
+          <mat-icon>visibility</mat-icon> View
+        </a>
+        <button mat-button color="warn" (click)="deleteJob(job, $event)">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
+      </mat-card-actions>
+
+    </mat-card>
+    }
+  </div>
+  }
+
+</div>

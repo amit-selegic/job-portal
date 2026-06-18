@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #6200ea !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  padding: 0 1rem;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  color: white !important;
+  margin-right: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+
+  a {
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 500;
+    transition: background 0.2s;
+
+    &.active-link {
+      color: white !important;
+      background: rgba(255,255,255,0.2) !important;
+      border-radius: 4px;
+    }
+  }
+}
+
+.spacer { flex: 1; }
+
+.user-info {
+  font-size: 13px;
+  padding: 8px 16px;
+  color: #666;
+  opacity: 1 !important;
+}
+
+button[mat-icon-button] {
+  color: white !important;
+}

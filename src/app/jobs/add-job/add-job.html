@@ -1,0 +1,132 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <a mat-icon-button routerLink="/jobs">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <div>
+      <h1>Add New Job</h1>
+      <p>Track a new job application</p>
+    </div>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <div class="form-grid">
+
+          <!-- Company -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Company Name</mat-label>
+            <mat-icon matPrefix>business</mat-icon>
+            <input matInput formControlName="company"
+                   placeholder="e.g. Google, Flipkart">
+            @if (company?.hasError('required') && company?.touched) {
+              <mat-error>Company name is required</mat-error>
+            }
+            @if (company?.hasError('minlength') && company?.touched) {
+              <mat-error>Minimum 2 characters</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Position -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Position / Role</mat-label>
+            <mat-icon matPrefix>work</mat-icon>
+            <input matInput formControlName="position"
+                   placeholder="e.g. Frontend Engineer">
+            @if (position?.hasError('required') && position?.touched) {
+              <mat-error>Position is required</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Location -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Location</mat-label>
+            <mat-icon matPrefix>location_on</mat-icon>
+            <input matInput formControlName="location"
+                   placeholder="e.g. Bangalore, India / Remote">
+            @if (location?.hasError('required') && location?.touched) {
+              <mat-error>Location is required</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Salary -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Expected Salary (₹)</mat-label>
+            <mat-icon matPrefix>currency_rupee</mat-icon>
+            <input matInput formControlName="salary"
+                   type="number" placeholder="e.g. 1500000">
+            <mat-hint>Between ₹1,00,000 and ₹1,00,00,000</mat-hint>
+            @if (salary?.hasError('salaryTooLow') && salary?.touched) {
+              <mat-error>Salary must be at least ₹1,00,000</mat-error>
+            }
+            @if (salary?.hasError('salaryTooHigh') && salary?.touched) {
+              <mat-error>Salary cannot exceed ₹1,00,00,000</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Status -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Application Status</mat-label>
+            <mat-icon matPrefix>flag</mat-icon>
+            <mat-select formControlName="status">
+              @for (s of statusOptions; track s) {
+                <mat-option [value]="s">{{ s }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Applied Date -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Applied Date</mat-label>
+            <mat-icon matPrefix>calendar_today</mat-icon>
+            <input matInput formControlName="appliedDate"
+                   type="date">
+            @if (appliedDate?.hasError('required') && appliedDate?.touched) {
+              <mat-error>Date is required</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Job URL -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Job Posting URL (optional)</mat-label>
+            <mat-icon matPrefix>link</mat-icon>
+            <input matInput formControlName="jobUrl"
+                   placeholder="https://...">
+          </mat-form-field>
+
+          <!-- Notes -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Notes (optional)</mat-label>
+            <mat-icon matPrefix>notes</mat-icon>
+            <textarea matInput formControlName="notes"
+                      rows="3"
+                      placeholder="Referral source, recruiter name, etc.">
+            </textarea>
+          </mat-form-field>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button mat-stroked-button type="button" (click)="onReset()">
+            <mat-icon>refresh</mat-icon> Reset
+          </button>
+          <button mat-raised-button color="primary"
+            type="submit" [disabled]="loading">
+            @if (loading) {
+              Saving...
+            } @else {
+              Save Job
+            }
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+</div>

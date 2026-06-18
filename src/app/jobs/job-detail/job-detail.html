@@ -1,0 +1,258 @@
+<div class="page-container">
+
+  <!-- Loading -->
+  @if (loading) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <!-- Not Found -->
+  @if (notFound && !loading) {
+    <div class="not-found">
+      <mat-icon>search_off</mat-icon>
+      <h2>Job not found</h2>
+      <p>This job may have been deleted.</p>
+      <a mat-raised-button color="primary" routerLink="/jobs">
+        Back to Jobs
+      </a>
+    </div>
+  }
+
+  <!-- Job Detail -->
+  @if (job && !loading) {
+
+    <!-- Header -->
+    <div class="detail-header">
+      <a mat-icon-button routerLink="/jobs" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </a>
+      <div class="header-info">
+        <div class="company-avatar">
+          {{ job.company.charAt(0).toUpperCase() }}
+        </div>
+        <div>
+          <h1>{{ job.company }}</h1>
+          <p>{{ job.position }}</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <!-- Edit/Cancel toggle -->
+        <button mat-stroked-button (click)="toggleEdit()">
+          <mat-icon>{{ editMode ? 'close' : 'edit' }}</mat-icon>
+          {{ editMode ? 'Cancel' : 'Edit' }}
+        </button>
+        <!-- Delete -->
+        <button mat-stroked-button color="warn" (click)="onDelete()">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- ── VIEW MODE ── -->
+    @if (!editMode) {
+      <div class="detail-grid">
+
+        <!-- Main Info Card -->
+        <mat-card class="info-card">
+          <mat-card-header>
+            <mat-card-title>Application Details</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+
+            <div class="info-grid">
+
+              <div class="info-item">
+                <span class="info-label">
+                  <mat-icon>business</mat-icon> Company
+                </span>
+                <span class="info-value">{{ job.company }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">
+                  <mat-icon>work</mat-icon> Position
+                </span>
+                <span class="info-value">{{ job.position }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">
+                  <mat-icon>location_on</mat-icon> Location
+                </span>
+                <span class="info-value">{{ job.location }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">
+                  <mat-icon>currency_rupee</mat-icon> Salary
+                </span>
+                <span class="info-value">{{ formatSalary(job.salary) }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">
+                  <mat-icon>flag</mat-icon> Status
+                </span>
+                <span class="status-badge"
+                  [style.background]="getStatusColor(job.status)"
+                  [style.color]="'white'">
+                  {{ job.status }}
+                </span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">
+                  <mat-icon>calendar_today</mat-icon> Applied Date
+                </span>
+                <span class="info-value">
+                  {{ job.appliedDate | date:'longDate' }}
+                </span>
+              </div>
+
+              @if (job.jobUrl) {
+                <div class="info-item full-width">
+                  <span class="info-label">
+                    <mat-icon>link</mat-icon> Job URL
+                  </span>
+                  <a [href]="job.jobUrl" target="_blank"
+                     class="job-link">
+                    {{ job.jobUrl }}
+                  </a>
+                </div>
+              }
+
+              @if (job.notes) {
+                <div class="info-item full-width">
+                  <span class="info-label">
+                    <mat-icon>notes</mat-icon> Notes
+                  </span>
+                  <span class="info-value notes">{{ job.notes }}</span>
+                </div>
+              }
+
+            </div>
+
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Status Card -->
+        <mat-card class="status-card">
+          <mat-card-header>
+            <mat-card-title>Current Status</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="status-display"
+              [style.borderColor]="getStatusColor(job.status)">
+              <mat-icon [style.color]="getStatusColor(job.status)">
+                flag_circle
+              </mat-icon>
+              <span [style.color]="getStatusColor(job.status)">
+                {{ job.status }}
+              </span>
+            </div>
+            <p class="status-hint">
+              Click Edit to update the status of this application.
+            </p>
+          </mat-card-content>
+        </mat-card>
+
+      </div>
+    }
+
+    <!-- ── EDIT MODE ── -->
+    @if (editMode) {
+      <mat-card class="edit-card">
+        <mat-card-header>
+          <mat-card-title>Edit Application</mat-card-title>
+          <mat-card-subtitle>Update the details below</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="editForm" (ngSubmit)="onSave()">
+
+            <div class="form-grid">
+
+              <mat-form-field appearance="outline">
+                <mat-label>Company</mat-label>
+                <mat-icon matPrefix>business</mat-icon>
+                <input matInput formControlName="company">
+                @if (company?.hasError('required') && company?.touched) {
+                  <mat-error>Required</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Position</mat-label>
+                <mat-icon matPrefix>work</mat-icon>
+                <input matInput formControlName="position">
+                @if (position?.hasError('required') && position?.touched) {
+                  <mat-error>Required</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Location</mat-label>
+                <mat-icon matPrefix>location_on</mat-icon>
+                <input matInput formControlName="location">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Salary (₹)</mat-label>
+                <mat-icon matPrefix>currency_rupee</mat-icon>
+                <input matInput formControlName="salary" type="number">
+                @if (salary?.hasError('salaryTooLow') && salary?.touched) {
+                  <mat-error>Min ₹1,00,000</mat-error>
+                }
+                @if (salary?.hasError('salaryTooHigh') && salary?.touched) {
+                  <mat-error>Max ₹1,00,00,000</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Status</mat-label>
+                <mat-icon matPrefix>flag</mat-icon>
+                <mat-select formControlName="status">
+                  @for (s of statusOptions; track s) {
+                    <mat-option [value]="s">{{ s }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Applied Date</mat-label>
+                <mat-icon matPrefix>calendar_today</mat-icon>
+                <input matInput formControlName="appliedDate" type="date">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Job URL</mat-label>
+                <mat-icon matPrefix>link</mat-icon>
+                <input matInput formControlName="jobUrl">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Notes</mat-label>
+                <mat-icon matPrefix>notes</mat-icon>
+                <textarea matInput formControlName="notes" rows="3">
+                </textarea>
+              </mat-form-field>
+
+            </div>
+
+            <div class="form-actions">
+              <button mat-stroked-button type="button"
+                      (click)="toggleEdit()">
+                Cancel
+              </button>
+              <button mat-raised-button color="primary"
+                      type="submit" [disabled]="saving">
+                {{ saving ? 'Saving...' : 'Save Changes' }}
+              </button>
+            </div>
+
+          </form>
+        </mat-card-content>
+      </mat-card>
+    }
+
+  }
+
+</div>
